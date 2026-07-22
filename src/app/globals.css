@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0d1117;
+  --ink-raised: #151b23;
+  --ink-border: #262e3a;
+
+  --paper: #f4f5f7;
+  --paper-card: #ffffff;
+  --paper-border: #e2e5ea;
+
+  --text-primary: #12161c;
+  --text-muted: #5b6472;
+  --text-inverse: #e7e9ee;
+  --text-inverse-muted: #8b94a3;
+
+  --accent: #2a5de0;
+  --accent-soft: #e8edfc;
+  --signal-amber: #c07f16;
+  --signal-amber-soft: #fbf1de;
+  --signal-red: #c33d2e;
+  --signal-red-soft: #fbe9e6;
+  --signal-green: #217a52;
+  --signal-green-soft: #e4f5ec;
+
+  --font-display: "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-body: -apple-system, "Segoe UI", ui-sans-serif, system-ui, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", ui-monospace, "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-border: var(--ink-border);
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-paper-border: var(--paper-border);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-inverse-muted: var(--text-inverse-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal-amber: var(--signal-amber);
+  --color-signal-amber-soft: var(--signal-amber-soft);
+  --color-signal-red: var(--signal-red);
+  --color-signal-red-soft: var(--signal-red-soft);
+  --color-signal-green: var(--signal-green);
+  --color-signal-green-soft: var(--signal-green-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--paper);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
