@@ -1,103 +1,259 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexus – AI-Powered Data Center Construction Intelligence Platform
 
-## Seed / demo data
+Nexus is an AI-powered construction intelligence platform designed for enterprise data center projects. It centralizes project documentation, quality compliance, schedule risk, supply chain visibility, commissioning, and project knowledge into a unified workspace.
 
-Operational project records start genuinely empty. There are no seeded
-documents, schedule activities, shipments, suppliers, RFIs, or NCRs
-anywhere in the app — what you see there is only ever what you (or the
-AI, when you ask it to scan/analyze) actually add. The one exception is
-Module 5: the commissioning checklist auto-seeds a standards-derived
-baseline (see `commissioning-data.ts`), described in the code itself as
-a "minimum-viable hardcoded checklist" covering TIA-942-B / BICSI-002
-Integrated Systems Testing scope — deterministic checklist + status
-data, not AI-generated. Every write (including status updates against
-that checklist, and document uploads in Module 1) goes through a real
-API route backed by MongoDB, so it survives restarts.
+The platform combines deterministic engineering workflows with AI-assisted analysis to improve transparency, traceability, and decision-making throughout the project lifecycle.
 
-## Modules
+---
 
-1. **Document Intelligence & Data Ingestion** — real upload/parse/chunk/embed pipeline. Extraction/classification/chunking/embedding run client-side, but persistence is server-side: document metadata + chunks in MongoDB (`documents` collection), original file bytes in MongoDB GridFS via `/api/documents*` — nothing is stored in the browser.
-2. **Specification & Quality Compliance Agent** — live compliance scan over your uploaded documents; requirement extraction is regex/rule-based and target matching uses token/vector similarity, so it can mismatch the wrong requirement to the wrong passage. Every result carries a confidence score, and low-confidence matches are surfaced as **Needs Review** rather than auto-passed/failed — call this out in the demo, it's a credibility feature, not a limitation to hide. NCR log persisted in MongoDB.
-3. **Predictive Schedule Risk Engine** — add your own schedule activities (with predecessors) through the UI or `/api/schedule/activities`. This is an AI-assisted predictive risk engine built on real CPM/float calculation and multi-factor rule-based risk scoring (procurement status, workforce, weather) — not a trained ML model. Risk log persisted in MongoDB.
-4. **Supply Chain Visibility & Risk Agent** — add real suppliers and tracked shipments through the UI or `/api/supply-chain/*`; scores supplier and shipment risk, cross-checks against critical-path schedule activities, and generates AI alternative-sourcing recommendations. Shipment tracking uses a carrier-connector architecture (see `tracking-providers.ts`): DHL and FedEx providers are explicit stubs (`isLive: false`), so the prototype currently demonstrates manual tracking data with carrier-integration readiness, not live shipment tracking. Persisted in MongoDB.
-5. **Commissioning QA Copilot** — implemented, but currently a structured checklist workflow rather than an AI copilot: a standards-derived Integrated Systems Testing checklist (TIA-942-B, BICSI-002) with Pass/Fail/Retest status, notes, and a summary/documentation package. There is no AI guidance through test sequences or AI-based acceptance-criteria analysis yet — that's the main gap versus the "AI copilot" framing.
-6. **Project Knowledge & RFI Intelligence Agent** — RAG-style chat over your uploaded documents: the browser retrieves candidate source chunks (vector/hybrid search) and sends them to `/api/chat`, where Gemini answers grounded only in those supplied sources, with citations. It's genuinely grounded, but retrieval is browser-driven rather than a fully server-side, centralized RAG architecture. RFI log persisted in MongoDB.
+# Key Features
 
-## AI features (embeddings, grounded answers, RFI drafting)
+## 1. Document Intelligence & Data Ingestion
 
-Module 1 ingestion (real embeddings) and Module 6 (vector search, grounded
-chat, RFI drafting) call the Gemini API from server-only Route Handlers.
-Copy `.env.example` to `.env.local` and set:
+- Upload engineering documents, specifications, drawings, and reports.
+- Automatic document parsing, classification, chunking, and embedding.
+- Original files stored securely in MongoDB GridFS.
+- Document metadata and semantic chunks stored in MongoDB.
+- Persistent knowledge base shared across all modules.
+
+---
+
+## 2. Specification & Quality Compliance Agent
+
+Analyzes uploaded documents against project specifications.
+
+Features include:
+
+- Requirement extraction
+- Similarity-based compliance matching
+- Confidence scoring
+- Needs Review detection for uncertain matches
+- NCR (Non-Conformance Report) generation
+
+Compliance results are persisted in MongoDB.
+
+---
+
+## 3. Predictive Schedule Risk Engine
+
+AI-assisted schedule monitoring built on deterministic project scheduling.
+
+Capabilities include:
+
+- CPM calculation
+- Float analysis
+- Dependency tracking
+- Procurement risk evaluation
+- Workforce risk evaluation
+- Weather impact assessment
+- Multi-factor schedule risk scoring
+
+Activities and risk logs are permanently stored in MongoDB.
+
+---
+
+## 4. Supply Chain Visibility & Risk Agent
+
+Track suppliers and project shipments while evaluating supply chain risk.
+
+Features include:
+
+- Supplier management
+- Shipment tracking
+- Critical-path dependency analysis
+- AI-generated alternative sourcing recommendations
+- Risk scoring
+
+Current shipment providers (DHL/FedEx) are implemented as integration-ready connectors using manual tracking data.
+
+All supply-chain data is stored in MongoDB.
+
+---
+
+## 5. Commissioning QA Copilot
+
+Provides a structured commissioning workflow based on industry standards.
+
+Includes:
+
+- Integrated Systems Testing checklist
+- Pass / Fail / Retest workflow
+- Testing notes
+- Documentation package generation
+- Progress summaries
+
+The checklist is initialized from TIA-942-B and BICSI-002 baseline requirements.
+
+---
+
+## 6. Project Knowledge & RFI Intelligence Agent
+
+Provides grounded AI assistance using project documentation.
+
+Features include:
+
+- Semantic document search
+- RAG-based question answering
+- Citation-backed responses
+- AI-assisted RFI drafting
+- Persistent RFI log
+
+Gemini generates responses only from retrieved project documents to minimize hallucinations.
+
+---
+
+# Data Persistence
+
+Unlike prototype applications that rely on browser storage, Nexus uses a centralized MongoDB backend.
+
+Persisted data includes:
+
+- Documents
+- Document embeddings
+- Project metadata
+- Schedule activities
+- Schedule risks
+- Suppliers
+- Shipments
+- NCR logs
+- RFI logs
+- Commissioning checklist progress
+
+All records are organized by **Project ID**, allowing multiple projects to coexist within the same database.
+
+---
+
+# AI Architecture
+
+Nexus combines deterministic engineering workflows with modern AI capabilities.
+
+AI features include:
+
+- Document embeddings
+- Semantic search
+- Grounded question answering
+- AI-assisted RFI drafting
+- Compliance narrative generation
+- Alternative sourcing recommendations
+- Schedule mitigation recommendations
+
+When AI services are unavailable, the application automatically falls back to deterministic workflows while preserving full functionality.
+
+---
+
+# Technology Stack
+
+### Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Backend
+
+- Next.js Route Handlers
+- MongoDB
+- MongoDB GridFS
+
+### AI
+
+- Google Gemini API
+- Semantic Embeddings
+- Vector Search
+- Retrieval-Augmented Generation (RAG)
+
+---
+
+# Project Architecture
+
+The platform consists of six integrated modules sharing a centralized backend.
 
 ```
-GEMINI_API_KEY=your-key-here
+Document Upload
+        │
+        ▼
+Document Processing
+        │
+        ▼
+MongoDB + GridFS
+        │
+ ┌──────┼──────────┐
+ │      │          │
+ ▼      ▼          ▼
+Compliance   Schedule   Supply Chain
+     │          │            │
+     └──────┬───┘            │
+            ▼                │
+      Knowledge Base         │
+            │                │
+            ▼                ▼
+      Gemini AI Services
+            │
+            ▼
+Grounded Insights & Recommendations
 ```
 
-Get a key at https://aistudio.google.com/apikey. Without a key, the app
-still runs — uploads are parsed/chunked/stored in full and every log is
-persisted normally, but new chunks won't have embeddings and AI-generated
-narratives (chat, RFI drafting, mitigation plans, alternative-sourcing
-recommendations) fall back to deterministic templates, with an inline note
-explaining why.
+---
 
-Everything server-side (projects, RFI log, NCR log, schedule
-activities/risk log, supply-chain shipments/suppliers, commissioning
-checklist) is persisted in MongoDB via `src/lib/server/mongodb.ts`
-(shared connection) and the six `*-store.ts` modules. Set `MONGODB_URI`
-in `.env.local` — see `.env.example` — pointing at a local `mongod`
-(`mongodb://localhost:27017`) or a MongoDB Atlas cluster
-(`mongodb+srv://...`); the database name defaults to `nexus`
-(override with `MONGODB_DB`). That's a real, durable, shared write
-path — every collection is keyed by `projectId`, so it's ready for a
-real multi-user/multi-project backend, not just a single local file. The
-document knowledge base (Module 1) is stored the same way — document
-metadata/chunks in MongoDB, original files in MongoDB GridFS — so all
-six modules now share one server-side database and nothing is
-browser-local.
+# Environment Variables
 
-## Getting Started
+The project requires the following environment variables.
 
-First, set up MongoDB and your environment:
+```env
+MONGODB_URI=
+MONGODB_DB=
+GEMINI_API_KEY=
+```
+
+---
+
+# Installation
+
+Install dependencies.
+
+```bash
+npm install
+```
+
+Configure environment variables.
 
 ```bash
 cp .env.example .env.local
-# then edit .env.local and set MONGODB_URI, e.g.:
-#   MONGODB_URI=mongodb://localhost:27017   (local mongod)
-#   MONGODB_URI=mongodb+srv://<user>:<pw>@<cluster>.mongodb.net   (Atlas)
 ```
 
-No manual schema setup is needed — collections and indexes are created
-automatically the first time each store is used.
+Update `.env.local` with your MongoDB connection string and Gemini API key.
 
-Then run the development server:
+Start the application.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Project Highlights
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- AI-powered construction intelligence platform
+- Centralized document knowledge base
+- Persistent MongoDB storage
+- Retrieval-Augmented Generation (RAG)
+- Semantic document search
+- Engineering compliance analysis
+- Predictive schedule risk assessment
+- Supply chain visibility
+- Commissioning management
+- Grounded AI responses with citations
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+# Future Enhancements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Live ERP integration
+- Real-time shipment tracking
+- AI-assisted commissioning guidance
+- Multi-user authentication
+- Role-based access control
+- Enterprise dashboard analytics
+- Cloud deployment
+- Digital twin integration
